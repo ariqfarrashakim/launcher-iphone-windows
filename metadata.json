@@ -1,0 +1,6 @@
+{
+  "name": "AetherOS Launcher",
+  "description": "Hybrid OS Launcher & Lock Screen (Apple × Windows Phone) ringan dengan jadwal adzan Kemenag RI, live tiles fungsional, dan dukungan APK.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

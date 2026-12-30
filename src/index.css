@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-clock: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #070c17;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+}
+
+.font-clock {
+  font-family: var(--font-clock);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth launcher surfaces — automatically simplified in Lite Mode */
+.tile-glass {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.dock-glass {
+  background: rgba(11, 18, 34, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.sheet-glass {
+  background: rgba(9, 14, 27, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Lite Mode for itel City 100 (4 GB RAM): zero blur, crisp solid surfaces, instant motion */
+.lite-mode .tile-glass,
+.lite-mode .dock-glass,
+.lite-mode .sheet-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #0f172a;
+  box-shadow: none !important;
+}
+
+.lite-mode .tile-accent-surface {
+  box-shadow: none !important;
+}
+
+.lite-mode * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 90ms !important;
+}
+
+/* Hide scrollbars cleanly for horizontal/vertical mobile launcher feel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle tile press physics (Windows Phone meets iOS) */
+.tile-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease;
+}
+.tile-press:active {
+  transform: scale(0.955);
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-press,
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
